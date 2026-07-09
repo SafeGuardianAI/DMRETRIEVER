@@ -1,0 +1,172 @@
+{
+  "window_start": "2023-12-31",
+  "window_end": "2024-01-06",
+  "n_signals": 20,
+  "by_source": {
+    "gdelt": 19,
+    "youtube": 1
+  },
+  "signals": [
+    {
+      "source": "gdelt",
+      "title": "Govt ensures navigability in 7862km river routes in 14yrs",
+      "url": "https://www.bssnews.net/journey-of-development/166707",
+      "date": "20240106T081500Z",
+      "publisher": "bssnews.net",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "\u09aa\u09cd\u09b0\u099a\u09be\u09b0\u09a3\u09be\u09b0 \u09b6\u09c7\u09b7 \u09a6\u09bf\u09a8\u09c7 \u0989\u09ce\u09b8\u09ac\u09ae\u09c2\u0996\u09b0 \u0995\u09cb\u099f\u09be\u09b2\u09c0\u09aa\u09be\u09dc\u09be , \u09ae\u09be\u099d\u09ac\u09be\u09dc\u09bf\u09b0 \u099c\u09a8\u09b8\u09ad\u09be\u09df \u099c\u09a8\u09a4\u09be\u09b0 \u09a2\u09b2",
+      "url": "https://vnewsbd.com/?p=8005",
+      "date": "20240105T204500Z",
+      "publisher": "vnewsbd.com",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "Dhaka air most polluted this morning",
+      "url": "https://www.thedailystar.net/environment/pollution/air-pollution/news/dhakas-air-most-polluted-morning-3511506",
+      "date": "20240105T063000Z",
+      "publisher": "thedailystar.net",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "Dhaka air most polluted in world on Friday morning",
+      "url": "https://www.dhakatribune.com/bangladesh/dhaka/335855/dhaka-air-most-polluted-in-world-on-friday-morning",
+      "date": "20240105T054500Z",
+      "publisher": "dhakatribune.com",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "Illegal power grabbers did no development in country : PM",
+      "url": "https://www.bssnews.net/news-flash/166054",
+      "date": "20240102T131500Z",
+      "publisher": "bssnews.net",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "Khudi Bari : A climate - prepared solution to rising flood threats",
+      "url": "https://www.dhakatribune.com/world/south-asia/335559/khudi-bari-a-climate-prepared-solution-to-rising",
+      "date": "20240102T060000Z",
+      "publisher": "dhakatribune.com",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "Dhaka air quality worst in world for 2nd consecutive day",
+      "url": "https://www.dhakatribune.com/bangladesh/dhaka/335563/dhaka-air-quality-worst-in-world-for-2nd",
+      "date": "20240102T060000Z",
+      "publisher": "dhakatribune.com",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "Dhaka air quality  worst in the world  for 2nd straight day of new year",
+      "url": "https://www.thedailystar.net/environment/pollution/air-pollution/news/dhakas-air-quality-worst-the-world-2nd-straight-day-new-year-3508776",
+      "date": "20240102T043000Z",
+      "publisher": "thedailystar.net",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "\u0997\u09a4\u09bf\u09aa\u09a5 \u09ac\u09a6\u09b2\u09c7 \u09ab\u09c7\u09b2\u09c7\u099b\u09c7 \u09a4\u09bf\u09b8\u09cd\u09a4\u09be",
+      "url": "https://dailyinqilab.com/international/news/628356",
+      "date": "20240102T043000Z",
+      "publisher": "dailyinqilab.com",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "\u09e8\u09e6\u09e8\u09e9 \u09b8\u09be\u09b2\u09c7 \u09af\u09c7\u09ae\u09a8 \u099b\u09bf\u09b2 \u09b0\u09be\u0999\u09be\u09ae\u09be\u099f\u09bf",
+      "url": "https://www.banglanews24.com/saltamami/news/bd/1254637.details",
+      "date": "20240101T141500Z",
+      "publisher": "banglanews24.com",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "\u0996\u09be\u09a6\u09cd\u09af\u09aa\u09a3\u09cd\u09af \u0995\u09bf\u09a8\u09a4\u09c7 \u09b9\u09bf\u09ae\u09b6\u09bf\u09ae \u0996\u09be\u099a\u09cd\u099b\u09c7 \u0985\u09a8\u09c7\u0995 \u09aa\u09b0\u09bf\u09ac\u09be\u09b0",
+      "url": "https://bangla.thedailystar.net/economy/news-547161",
+      "date": "20240101T120000Z",
+      "publisher": "bangla.thedailystar.net",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "Dhaka begins 2024 with worst air quality in world",
+      "url": "https://www.dhakatribune.com/bangladesh/dhaka/335480/dhaka-begins-2024-with-worst-air-quality-in-world",
+      "date": "20240101T060000Z",
+      "publisher": "dhakatribune.com",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "\u09a8\u09a4\u09c1\u09a8 \u09ac\u099b\u09b0\u0993 \u099a\u09cb\u0996 \u09b0\u09be\u0999\u09be\u09ac\u09c7 \u09a1\u09c7\u0999\u09cd\u0997\u09c1 | \u09e9\u09e7 \u09a1\u09bf\u09b8\u09c7\u09ae\u09cd\u09ac\u09b0 , \u09e8\u09e6\u09e8\u09e9",
+      "url": "https://www.bd-pratidin.com/last-page/2024/01/01/953763",
+      "date": "20231231T193000Z",
+      "publisher": "bd-pratidin.com",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "Jasim Uddin 1971 | The Daily Star",
+      "url": "https://www.thedailystar.net/opinion/focus/news/jasim-uddins-1971-3507586",
+      "date": "20231231T183000Z",
+      "publisher": "thedailystar.net",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "\u09ac\u09be\u0982\u09b2\u09be\u09a6\u09c7\u09b6\u09c7\u09b0 \u09b8\u09ac \u0985\u09b0\u09cd\u099c\u09a8 \u0986\u0993\u09df\u09be\u09ae\u09c0 \u09b2\u09c0\u0997\u09c7\u09b0 \u09b9\u09be\u09a4 \u09a7\u09b0\u09c7\u0987",
+      "url": "https://www.bdmorning.com/bn/article/2024/420625",
+      "date": "20231231T181500Z",
+      "publisher": "bdmorning.com",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "\u09af\u09c1\u09a6\u09cd\u09a7\u09c7 \u09af\u09c1\u09a6\u09cd\u09a7\u09c7 \u09ac\u099b\u09b0 \u09aa\u09be\u09b0",
+      "url": "https://www.banglanews24.com/saltamami/news/bd/1253869.details",
+      "date": "20231231T131500Z",
+      "publisher": "banglanews24.com",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "WFP to increase food ration from $8 to $10 for Rohingyas in Cox Bazar",
+      "url": "https://www.bssnews.net/news/165772",
+      "date": "20231231T130000Z",
+      "publisher": "bssnews.net",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "WFP to increase food ration from $8 to $10 for all Rohingya refugees in Cox Bazar",
+      "url": "https://www.dhakatribune.com/bangladesh/rohingya-crisis/335428/wfp-to-increase-food-ration-from-8-to-10-for-all",
+      "date": "20231231T111500Z",
+      "publisher": "dhakatribune.com",
+      "snippet": ""
+    },
+    {
+      "source": "gdelt",
+      "title": "WFP to increase food ration from $8 to $10 for Rohingyas in Cox Bazar",
+      "url": "https://www.thedailystar.net/news/bangladesh/news/wfp-increase-food-ration-8-10-rohingyas-coxs-bazar-3507226",
+      "date": "20231231T101500Z",
+      "publisher": "thedailystar.net",
+      "snippet": ""
+    },
+    {
+      "source": "youtube",
+      "title": "\u09ad\u09ac\u09a6\u09b9 \u09ac\u09bf\u09b2, \u09af\u09b6\u09cb\u09b0\u0964 #jashore #travel #travelvlog #river #bangladesh #short  #BADC",
+      "url": "https://www.youtube.com/watch?v=zkZu1JVq7sI",
+      "date": "2024-01-03T08:38:22Z",
+      "publisher": "\u0998\u09c1\u09b0\u0998\u09c1\u09b0",
+      "snippet": "\u09af\u09b6\u09cb\u09b0\u09c7\u09b0 \u09a6\u09c1:\u0996 \u09ad\u09ac\u09a6\u09b9 \u09ac\u09bf\u09b2, \u09af\u09b6\u09cb\u09b0\u0964 #jashore #travel #travelvlog #river #bangladesh #BADC."
+    }
+  ],
+  "event_id": "69020"
+}

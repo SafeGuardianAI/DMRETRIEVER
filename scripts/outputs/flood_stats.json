@@ -1,0 +1,48 @@
+{
+  "flood_area_ha": 905959,
+  "exposed_pop": 1650583,
+  "crop_affected_ha": 295496,
+  "urban_affected_ha": 649,
+  "after_start": "2025-05-29",
+  "after_end": "2025-06-05",
+  "before_start": "2025-04-15",
+  "before_end": "2025-04-30",
+  "polarization": "VH",
+  "pass_direction": "DESCENDING",
+  "difference_threshold": 1.25,
+  "n_tiles_before": 17,
+  "n_tiles_after": 4,
+  "aoi_geojson": {
+    "type": "Polygon",
+    "coordinates": [
+      [
+        [
+          89.5,
+          21
+        ],
+        [
+          92.7,
+          21
+        ],
+        [
+          92.7,
+          25.2
+        ],
+        [
+          89.5,
+          25.2
+        ],
+        [
+          89.5,
+          21
+        ]
+      ]
+    ]
+  },
+  "aoi_bbox": {
+    "min_lon": 89.5,
+    "max_lon": 92.7,
+    "min_lat": 21,
+    "max_lat": 25.2
+  }
+}

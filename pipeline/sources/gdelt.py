@@ -1,26 +1,55 @@
-"""GDELT 2.0 DOC + GEO API client.
+"""GDELT 2.0 DOC API client.
 
 DOC API:  free-text article search with time-window and per-article metadata
           (publication date, source country, language, domain).
-GEO API:  geocoded mentions for the same query, returned as GeoJSON points
-          suitable for mapping.
 
-Both APIs are free and require no key.
+Free, no API key required.
 Docs: https://blog.gdeltproject.org/gdelt-doc-2-0-api-debuts/
-      https://blog.gdeltproject.org/announcing-the-geo-2-0-api/
+
+The former GEO 2.0 helper was removed: the public `/api/v2/geo/geo` endpoint
+returns 404 for every query as of 2026-05. Geocoded mentions are now sourced
+from `skills/gdelt-gkg-fetch` (V2Locations) via `pipeline/batch.py`.
 """
 
+import threading
+import time
+from dataclasses import replace
 from datetime import datetime, timezone
-from typing import Any, Dict, List, Optional
+from typing import List, Optional
 
 import requests
 
+from ._http import shared_session
 from .base import SourceResult
 
 DOC_API = "https://api.gdeltproject.org/api/v2/doc/doc"
-GEO_API = "https://api.gdeltproject.org/api/v2/geo/geo"
 
 _USER_AGENT = "DMRetriever-spatiotemporal/0.1 (+https://github.com/safeguardianai/dmretriever)"
+# GDELT free tier enforces ~1 req per 5s; a 429 means "back off and try later"
+_RATE_LIMIT_BACKOFFS = (10, 30, 60)
+
+# In-process memo of DOC searches. Thousands of upazila-level events share the
+# same district name + overlapping windows, producing identical queries; each
+# cache hit saves an API call AND a throttle slot in the batch loop.
+_DOC_CACHE: dict[tuple, List[SourceResult]] = {}
+_DOC_CACHE_LOCK = threading.Lock()
+_DOC_CACHE_MAX = 4096
+
+
+def _cache_get(key: tuple) -> Optional[List[SourceResult]]:
+    with _DOC_CACHE_LOCK:
+        hit = _DOC_CACHE.get(key)
+        if hit is None:
+            return None
+        # Fresh copies: the reranker mutates .score and reorders lists.
+        return [replace(r) for r in hit]
+
+
+def _cache_put(key: tuple, results: List[SourceResult]) -> None:
+    with _DOC_CACHE_LOCK:
+        if len(_DOC_CACHE) >= _DOC_CACHE_MAX:
+            _DOC_CACHE.pop(next(iter(_DOC_CACHE)))
+        _DOC_CACHE[key] = [replace(r) for r in results]
 
 
 def _fmt_dt(dt: datetime) -> str:
@@ -69,8 +98,13 @@ def search_doc(
     max_records: int = 75,
     sort: str = "datedesc",
     timeout: int = 30,
+    use_cache: bool = True,
 ) -> List[SourceResult]:
-    """Query the GDELT DOC 2.0 API and return normalized SourceResults."""
+    """Query the GDELT DOC 2.0 API and return normalized SourceResults.
+
+    Identical (query, window, filters) calls within the same process are
+    served from an in-memory cache unless ``use_cache=False``.
+    """
     q = _build_query(query, sourcecountry, sourcelang, theme)
     if not q:
         raise ValueError("GDELT requires at least one query term or filter.")
@@ -87,12 +121,29 @@ def search_doc(
     if end:
         params["enddatetime"] = _fmt_dt(end)
 
-    resp = requests.get(
-        DOC_API,
-        params=params,
-        headers={"User-Agent": _USER_AGENT},
-        timeout=timeout,
+    cache_key = (
+        q, params.get("startdatetime"), params.get("enddatetime"),
+        params["maxrecords"], sort,
     )
+    if use_cache:
+        hit = _cache_get(cache_key)
+        if hit is not None:
+            return hit
+
+    last_resp: Optional[requests.Response] = None
+    for attempt, backoff in enumerate((*_RATE_LIMIT_BACKOFFS, None), start=1):
+        last_resp = shared_session().get(
+            DOC_API,
+            params=params,
+            headers={"User-Agent": _USER_AGENT},
+            timeout=timeout,
+        )
+        if last_resp.status_code != 429:
+            break
+        if backoff is None:
+            break  # exhausted retries
+        time.sleep(backoff)
+    resp = last_resp
     resp.raise_for_status()
 
     try:
@@ -118,41 +169,3 @@ def search_doc(
     return out
 
 
-def geo_lookup(
-    query: str,
-    start: Optional[datetime] = None,
-    end: Optional[datetime] = None,
-    sourcecountry: Optional[str] = None,
-    sourcelang: Optional[str] = None,
-    theme: Optional[str] = None,
-    mode: str = "PointData",
-    timeout: int = 30,
-) -> Dict[str, Any]:
-    """Fetch geocoded mentions as GeoJSON for the same query."""
-    q = _build_query(query, sourcecountry, sourcelang, theme)
-    if not q:
-        return {"type": "FeatureCollection", "features": []}
-
-    params = {
-        "query": q,
-        "mode": mode,
-        "format": "GeoJSON",
-    }
-    if start:
-        params["startdatetime"] = _fmt_dt(start)
-    if end:
-        params["enddatetime"] = _fmt_dt(end)
-
-    resp = requests.get(
-        GEO_API,
-        params=params,
-        headers={"User-Agent": _USER_AGENT},
-        timeout=timeout,
-    )
-    resp.raise_for_status()
-    if not resp.text.strip():
-        return {"type": "FeatureCollection", "features": []}
-    try:
-        return resp.json()
-    except ValueError:
-        return {"type": "FeatureCollection", "features": []}

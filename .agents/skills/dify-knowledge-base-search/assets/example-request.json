@@ -1,0 +1,6 @@
+{
+  "query": "test",
+  "retrieval_model": {
+    "top_k": 8
+  }
+}

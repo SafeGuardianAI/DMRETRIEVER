@@ -1,0 +1,60 @@
+platform,handle,page_id,category,region,language,priority,discovered_via,added_date,notes
+# Multi-platform watchlist for the bangladesh-flood signal pipeline.
+# See wiki/tools/youtube-data-api.md and wiki/tools/discord.md for context.
+#
+# Columns:
+#   platform        — telegram | youtube | facebook | discord | bluesky | mastodon
+#   handle          — Telegram: @channelname   YouTube: UCxxx (or @handle)
+#                     Facebook: vanity handle  Discord: server-invite URL
+#                     Bluesky: handle.bsky.social   Mastodon: @user@instance
+#   page_id         — Facebook only: numeric page ID resolved via the Graph API.
+#                     Leave empty for non-Facebook platforms.
+#   category        — news_aggregator | agency | citizen | gov | coordination | weather
+#   region          — national | sylhet | sunamganj | feni | noakhali | cumilla | ...
+#   language        — bn | en | bn+en
+#   priority        — 1 (passive) .. 5 (always-on). YouTube + Facebook loops poll >= 3.
+#   discovered_via  — telegago | manual | youtube-search | hot-osm | referral | other
+#   added_date      — YYYY-MM-DD
+#   notes           — free-text; quote if contains commas
+#
+# Discord rows are DOCUMENTATION ONLY — the pipeline skips them. See discord.md.
+# Lines starting with # are skipped by _watchlist_rows() / load_watchlist().
+#
+# ============================================================================
+# Example rows (commented; uncomment + edit, or add your own):
+# ============================================================================
+#
+# Telegram — Bangla flood / district news (use telegago to discover handles)
+# telegram,@some_district_news,,news_aggregator,sylhet,bn,4,telegago,2026-06-03,
+# telegram,@bdrcs_official,,agency,national,en,5,manual,2026-06-03,Red Crescent national
+# telegram,@ffwc_alerts,,gov,national,bn+en,5,manual,2026-06-03,Flood Forecast Warning Centre
+#
+# YouTube — district news + citizen vloggers (UCxxx required for the channel sweep)
+# youtube,UCxxxxxxxxxxxxxxxxxxxxxx,,news_aggregator,sunamganj,bn,4,youtube-search,2026-06-03,Local TV channel
+# youtube,UCyyyyyyyyyyyyyyyyyyyyyy,,citizen,feni,bn,3,referral,2026-06-03,Resident vlogger
+# youtube,UCzzzzzzzzzzzzzzzzzzzzzz,,gov,national,bn+en,5,manual,2026-06-03,BMD official
+#
+# Facebook Pages — resolve handle -> page_id once via Graph API
+# facebook,dailystar,12345678901234,news_page,national,en,4,manual,2026-06-03,resolve page_id once
+# facebook,bdrcs.org,,agency_page,national,en,5,manual,2026-06-03,fill page_id when known
+#
+# Facebook Groups (Helpline etc.) — NOT via Graph API; scraped by the batch
+# `fbgroups` skill (Apify). Pass group URLs via `--fb-groups url,url`. Rows here
+# are curation notes only; handle = full group URL.
+# facebook,https://www.facebook.com/groups/<id>,,helpline_group,feni,bn,5,manual,2026-07-06,"Feni Helpline — resolve URL inside FB, see docs/community-sources/helpline-groups.md"
+#
+# Bluesky — Bangla flood-relevant accounts
+# bluesky,example-handle.bsky.social,,journalist,national,en,3,manual,2026-06-03,Reporter covering Sylhet
+#
+# Mastodon — federated accounts of interest
+# mastodon,@user@mastodon.social,,researcher,national,en,2,manual,2026-06-03,
+#
+# Discord — DOCUMENTATION ONLY; pipeline skips these rows
+# discord,discord.gg/hot-osm,,coordination,global,en,3,manual,2026-06-03,HOT OSM crisis-mapping coordination
+# discord,discord.gg/youthmappers-bd,,coordination,national,en+bn,2,manual,2026-06-03,YouthMappers BD chapters
+#
+# ============================================================================
+# Live rows below this line — populated manually as channels are curated.
+# ============================================================================
+telegram,@somoynews_tv,,news_aggregator,national,bn,4,telegram-global-search,2026-07-06,"Somoy TV official — 13 hazard posts/30d (telegram_discover.py)"
+telegram,@bengalbyte,,citizen,national,bn,3,telegram-global-search,2026-07-06,"Viral Bangla aggregator — 22 hazard posts/30d (telegram_discover.py)"

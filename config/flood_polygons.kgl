@@ -1,0 +1,95 @@
+{
+  "version": "v1",
+  "config": {
+    "visState": {
+      "filters": [],
+      "layers": [
+        {
+          "id": "flood_polys",
+          "type": "geojson",
+          "config": {
+            "dataId": "polygons",
+            "label": "Flood events",
+            "color": [125, 211, 252],
+            "highlightColor": [252, 242, 26, 255],
+            "columns": {"geojson": "_geojson"},
+            "isVisible": true,
+            "visConfig": {
+              "opacity": 0.3,
+              "strokeOpacity": 0.55,
+              "thickness": 0.5,
+              "strokeColor": [186, 230, 253],
+              "colorRange": {
+                "name": "Sky vs. selected",
+                "type": "custom",
+                "category": "Custom",
+                "colors": ["#7dd3fc", "#ef4444"]
+              },
+              "filled": true,
+              "stroked": true,
+              "enable3d": false,
+              "wireframe": false
+            },
+            "hidden": false
+          },
+          "visualChannels": {
+            "colorField": {"name": "is_selected", "type": "boolean"},
+            "colorScale": "ordinal",
+            "strokeColorField": null,
+            "strokeColorScale": "quantile",
+            "sizeField": null,
+            "sizeScale": "linear",
+            "heightField": null,
+            "heightScale": "linear",
+            "radiusField": null,
+            "radiusScale": "linear"
+          }
+        }
+      ],
+      "interactionConfig": {
+        "tooltip": {
+          "fieldsToShow": {
+            "polygons": [
+              {"name": "fid", "format": null},
+              {"name": "name", "format": null},
+              {"name": "start_date", "format": null},
+              {"name": "end_date", "format": null},
+              {"name": "area_km2", "format": null}
+            ]
+          },
+          "compareMode": false,
+          "compareType": "absolute",
+          "enabled": true
+        },
+        "brush": {"size": 0.5, "enabled": false},
+        "geocoder": {"enabled": false},
+        "coordinate": {"enabled": false}
+      },
+      "layerBlending": "normal",
+      "splitMaps": [],
+      "animationConfig": {"currentTime": null, "speed": 1}
+    },
+    "mapState": {
+      "bearing": 0,
+      "dragRotate": false,
+      "latitude": 23.7,
+      "longitude": 90.4,
+      "pitch": 0,
+      "zoom": 6.5,
+      "isSplit": false
+    },
+    "mapStyle": {
+      "styleType": "positron",
+      "topLayerGroups": {},
+      "visibleLayerGroups": {
+        "label": true,
+        "road": false,
+        "border": true,
+        "building": false,
+        "water": true,
+        "land": true,
+        "3d building": false
+      }
+    }
+  }
+}

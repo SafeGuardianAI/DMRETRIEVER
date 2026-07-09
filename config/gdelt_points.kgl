@@ -1,0 +1,91 @@
+{
+  "version": "v1",
+  "config": {
+    "visState": {
+      "layers": [
+        {
+          "id": "gdelt_pts",
+          "type": "point",
+          "config": {
+            "dataId": "gdelt_points",
+            "label": "GDELT events",
+            "color": [243, 251, 237],
+            "highlightColor": [252, 242, 26, 255],
+            "columns": {"lat": "lat", "lng": "lon", "altitude": null},
+            "isVisible": true,
+            "visConfig": {
+              "radius": 10,
+              "fixedRadius": false,
+              "opacity": 0.85,
+              "outline": true,
+              "thickness": 1,
+              "strokeColor": [31, 41, 55],
+              "colorRange": {
+                "name": "Tone diverging",
+                "type": "diverging",
+                "category": "Diverging",
+                "colors": ["#dc2626", "#f97316", "#facc15", "#84cc16", "#16a34a"]
+              },
+              "radiusRange": [4, 25],
+              "filled": true
+            },
+            "hidden": false
+          },
+          "visualChannels": {
+            "colorField": {"name": "avg_tone", "type": "real"},
+            "colorScale": "quantize",
+            "strokeColorField": null,
+            "strokeColorScale": "quantile",
+            "sizeField": {"name": "NumMentions", "type": "integer"},
+            "sizeScale": "linear"
+          }
+        },
+        {
+          "id": "gdelt_heat",
+          "type": "heatmap",
+          "config": {
+            "dataId": "gdelt_points",
+            "label": "GDELT heatmap",
+            "color": [130, 154, 227],
+            "highlightColor": [252, 242, 26, 255],
+            "columns": {"lat": "lat", "lng": "lon"},
+            "isVisible": false,
+            "visConfig": {
+              "opacity": 0.8,
+              "colorRange": {
+                "name": "ColorBrewer YlOrRd-6",
+                "type": "sequential",
+                "category": "ColorBrewer",
+                "colors": ["#ffffb2", "#fed976", "#feb24c", "#fd8d3c", "#f03b20", "#bd0026"]
+              },
+              "radius": 42.2
+            },
+            "hidden": false
+          },
+          "visualChannels": {
+            "weightField": null,
+            "weightScale": "linear"
+          }
+        }
+      ],
+      "interactionConfig": {
+        "tooltip": {
+          "fieldsToShow": {
+            "gdelt_points": [
+              {"name": "date", "format": null},
+              {"name": "place", "format": null},
+              {"name": "avg_tone", "format": ".2f"},
+              {"name": "EventCode", "format": null},
+              {"name": "NumMentions", "format": null},
+              {"name": "Actor1Name", "format": null},
+              {"name": "url", "format": null}
+            ]
+          },
+          "compareMode": false,
+          "compareType": "absolute",
+          "enabled": true
+        }
+      }
+    }
+  }
+}

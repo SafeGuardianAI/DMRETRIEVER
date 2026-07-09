@@ -1,0 +1,281 @@
+{
+  "version": 1,
+  "skills": {
+    "ai-tech-fulltext-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "ai-tech-fulltext-fetch/SKILL.md",
+      "computedHash": "cd488e10016c979aef0061a61ba1b7f5602c4318d9abde7cc49c53a3b351a1cd"
+    },
+    "ai-tech-rss-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "ai-tech-rss-fetch/SKILL.md",
+      "computedHash": "ea4149d0c9e380dbd4e5dd6126e36baf8da9ec79c814345e66bcb567a75d8530"
+    },
+    "ai-tech-summary": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "ai-tech-summary/SKILL.md",
+      "computedHash": "b6c2b531ed987f3c02173e74c5b858478be89ec72dbce838db162abef3890846"
+    },
+    "airnow-hourly-obs-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "airnow-hourly-obs-fetch/SKILL.md",
+      "computedHash": "67ba54b7f2fe976cbfcfc79c91fa0c0e7a3f64ea2cc282bf83dbcf273a09a39c"
+    },
+    "bluesky-cascade-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "bluesky-cascade-fetch/SKILL.md",
+      "computedHash": "1e8eb535b35c72b107e7173ad56318a990cd1ee5cabfe75e8d3b0b72f91292c9"
+    },
+    "convert-image-to-jpg": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "convert-image-to-jpg/SKILL.md",
+      "computedHash": "77377d0761be6d5f1c1b4ce3db0082b85e1d9eb3f431ce4b1a4f260506aa30a0"
+    },
+    "dify-knowledge-base-search": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "dify-knowledge-base-search/SKILL.md",
+      "computedHash": "60c27562affd5aff5fa691de48fca6e0276373b5bfa83b91164ef3fd01e41e19"
+    },
+    "dify-knowledge-base-upload": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "dify-knowledge-base-upload/SKILL.md",
+      "computedHash": "e407864cbf8e393e769c0f7d74771eb9f2ef2331201905193374ef9833f24df0"
+    },
+    "document-granular-decompose": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "document-granular-decompose/SKILL.md",
+      "computedHash": "29ecca2a02ebf77852b716c12a25eb1e584c71a745d29d9eb5889e186d0a5e5a"
+    },
+    "domain-onboarding": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "domain-onboarding/SKILL.md",
+      "computedHash": "c18d4fec6bf6166e798ada027c6d2521d505b68a2f28e47c587ae9d28e71e589"
+    },
+    "eceee-news-fulltext-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "eceee-news-fulltext-fetch/SKILL.md",
+      "computedHash": "d3039b794d36e1ce6fc187d5403c29c8fa50922d1ce3b12afb23c17f613ee482"
+    },
+    "email-imap-append": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "email-imap-append/SKILL.md",
+      "computedHash": "7748460a85a4286696a7feb613d64e7ab03c94e403034dca4b523fbf8574cc79"
+    },
+    "email-imap-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "email-imap-fetch/SKILL.md",
+      "computedHash": "4464a0d18acb3628dfed01d98106d42810665e69f32d7f86a3af3cc4e07adfe1"
+    },
+    "email-imap-full-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "email-imap-full-fetch/SKILL.md",
+      "computedHash": "a0398cb5f364ea0291ef554289c5cc397cba2485ac43281dd0094ce21395c70a"
+    },
+    "email-smtp-send": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "email-smtp-send/SKILL.md",
+      "computedHash": "2210acf94b62325f6cee4a42abd3d55e31f4ffbf83abd52de0276df43c492751"
+    },
+    "federal-register-doc-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "federal-register-doc-fetch/SKILL.md",
+      "computedHash": "21ceb6381cfa809a4289efd07621689877f1c56e3b38ce5f8323d3a317478242"
+    },
+    "fetch-abstract-to-kb": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "fetch-abstract-to-kb/SKILL.md",
+      "computedHash": "2609d24b4440f0cf55c5e17656648ea4ba2e682461a0037efb0d99a8b0acb983"
+    },
+    "fetch-meta-from-kb": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "fetch-meta-from-kb/SKILL.md",
+      "computedHash": "2e717a71529ea013fcb73a15d70e7bf715ca2151a358bbaf15154fd1b9750fb9"
+    },
+    "fetch-meta-to-kb": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "fetch-meta-to-kb/SKILL.md",
+      "computedHash": "b5c464f41679699fa79a7c1a1f85850b73d970fb818061eb8cfcfc3d16524a99"
+    },
+    "figshare-data-download": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "figshare-data-download/SKILL.md",
+      "computedHash": "62c7c7d57f773c68fa208a8bc7e51dd31cbf3951dba573f579faa0bf04f0f712"
+    },
+    "gdelt-doc-search": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "gdelt-doc-search/SKILL.md",
+      "computedHash": "c776407dfbe685d7756f8a4fb920a9a6964dbedfafc66a738b28abfa55d558bb"
+    },
+    "gdelt-events-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "gdelt-events-fetch/SKILL.md",
+      "computedHash": "c80245c51a1f77c5218c3c5ebb1ed2a1d65a394091959622a430b439c4539a6c"
+    },
+    "gdelt-gkg-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "gdelt-gkg-fetch/SKILL.md",
+      "computedHash": "f0613684482e07c2940d8d973bac05dba526b44f82e938257ce5b09249e27c75"
+    },
+    "gdelt-mentions-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "gdelt-mentions-fetch/SKILL.md",
+      "computedHash": "8f12867da1d1eff633cec61e52e0b0df363f2021bf94d7d60e8fd6bdd80a62a1"
+    },
+    "github-contribution-period-analysis": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "github-contribution-period-analysis/SKILL.md",
+      "computedHash": "cc99c57419f4ac7883ff549ca20e0e8437355c7eba4a103f55dcabb891ce420a"
+    },
+    "nasa-firms-fire-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "nasa-firms-fire-fetch/SKILL.md",
+      "computedHash": "0b1bca7bf2f75ef9b3f0f2bd9eee2324b8a0dd575084e193ce601183402785ac"
+    },
+    "notebooklm": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "notebooklm-Invoke/SKILL.md",
+      "computedHash": "da2ca163646cc6c57895a9f25491bb12f1273d9de6ec99e68149d4f3c3a68cad"
+    },
+    "open-meteo-air-quality-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "open-meteo-air-quality-fetch/SKILL.md",
+      "computedHash": "0a3f0cc8c635e0dc9ced3eadc7afd052e385b884b4a90453b8ede385950dc92c"
+    },
+    "open-meteo-flood-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "open-meteo-flood-fetch/SKILL.md",
+      "computedHash": "786ce3de1a35f783328d197618f2de174ea129a020456049658cdf4c9d4381af"
+    },
+    "open-meteo-historical-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "open-meteo-historical-fetch/SKILL.md",
+      "computedHash": "7febf528a119dc93a1c016c45465f6ff58a648293a565c852a9ef8dad347f5a0"
+    },
+    "openaq-data-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "openaq-data-fetch/SKILL.md",
+      "computedHash": "e0c20ae87d362aa9cd40f2c8afd21e845fd3b67a2006282f21da9165a0b9f347"
+    },
+    "regulationsgov-comment-detail-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "regulationsgov-comment-detail-fetch/SKILL.md",
+      "computedHash": "3e5292ab6f73b4308f929d0e3550214e0c0e3fcf8eff3c0272d5329f7a83ecae"
+    },
+    "regulationsgov-comments-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "regulationsgov-comments-fetch/SKILL.md",
+      "computedHash": "3eb40ac76a8b22391cef3c12c689c57fcde54029142915959f20b9ebec01dc63"
+    },
+    "remove-similar-image": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "remove-similar-image/SKILL.md",
+      "computedHash": "b2020c64703cde205701f737c636fe2a1c70870da861affafc7a9ef32859bef9"
+    },
+    "river-outfall-status-visualizer": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "river-outfall-status-visualizer/SKILL.md",
+      "computedHash": "d490e1c79b42dffadab8fccabed9e36f7b655a76124bcdb3dfe52c688396675e"
+    },
+    "sci-journals-hybrid-search": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "sci-journals-hybrid-search/SKILL.md",
+      "computedHash": "b4f7c834fb2c707d23e7d406cf3bd54302526edc0e45224476fb98b3abebead7"
+    },
+    "sustainability-fulltext-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "sustainability-fulltext-fetch/SKILL.md",
+      "computedHash": "9c6da6d4a4f854d29354c32d66c6171df96370eeb3657b914d9f95fb67c47ced"
+    },
+    "sustainability-rss-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "sustainability-rss-fetch/SKILL.md",
+      "computedHash": "9b390ec095dd67589ba8b58d0458d5657f7bb60fd21dac780b4e5b91155b6b90"
+    },
+    "sustainability-summary": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "sustainability-summary/SKILL.md",
+      "computedHash": "7f2478006451894ab04ade22880a02375e53fa47b6d4c44a87c7d0793b7cf152"
+    },
+    "synology-file-station": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "synology-file-station/SKILL.md",
+      "computedHash": "34e3cbf7146dfbe14bf1dd38a65db114c94ef7a655aff8b217fda20dec9087fd"
+    },
+    "tiangong-kb-education-search": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "tiangong-kb-education-search/SKILL.md",
+      "computedHash": "673367f6733b3a4753b0e04dee839062859b3ec06317cef1d9838701c362e413"
+    },
+    "tiangong-kb-ingest": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "tiangong-kb-ingest/SKILL.md",
+      "computedHash": "a50e07f755756e6cb78f771376f19cf8d4abaa35aa3df46965fb9eba97a6e3f2"
+    },
+    "tiangong-kb-research-search": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "tiangong-kb-research-search/SKILL.md",
+      "computedHash": "58ff9401cb85ef02fa4978efff631ff2eb22d99adb8acec20183c124065f7bf4"
+    },
+    "usgs-water-iv-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "usgs-water-iv-fetch/SKILL.md",
+      "computedHash": "8e13dd9eea69be9c68556338711dee07ed6a76f64a5433930c982c386957ddef"
+    },
+    "youtube-comments-fetch": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "youtube-comments-fetch/SKILL.md",
+      "computedHash": "07853560920e8dff754da01279135a9baa8da97f0241fecf218315facd853f27"
+    },
+    "youtube-video-search": {
+      "source": "tiangong-ai/skills",
+      "sourceType": "github",
+      "skillPath": "youtube-video-search/SKILL.md",
+      "computedHash": "9f020b7761e584d2dace80ddf21922ae0a7b983d9e22609c9333251f189bad5a"
+    }
+  }
+}
