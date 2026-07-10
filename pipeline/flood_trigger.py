@@ -65,7 +65,21 @@ DISTRICT_CENTROIDS: Dict[str, tuple] = {
 }
 _DISTRICT_MAX_KM = 60.0
 
-_SEVERITY_RANK = {"EXTREME_DANGER": 3, "DANGER": 2, "WARNING": 1}
+# FloodStatus.severity vocabulary — must match what flood_status_to_row emits
+# (see sources/google_flood.py SEVERITY_ORDER). The gauge-threshold names used
+# on the Flood Hub map (WARNING / DANGER / EXTREME_DANGER) are accepted as
+# aliases so existing invocations keep working.
+_SEVERITY_RANK = {"EXTREME": 3, "SEVERE": 2, "ABOVE_NORMAL": 1}
+_SEVERITY_ALIASES = {
+    "EXTREME_DANGER": "EXTREME",
+    "DANGER": "SEVERE",
+    "WARNING": "ABOVE_NORMAL",
+}
+
+
+def _severity_rank(name: str) -> Optional[int]:
+    key = name.upper()
+    return _SEVERITY_RANK.get(_SEVERITY_ALIASES.get(key, key))
 
 
 def _haversine_km(lat1: float, lon1: float, lat2: float, lon2: float) -> float:
@@ -107,14 +121,17 @@ def trigger_events_from_gauges(
     Window = forecast range (fallback: issued time) padded by the pad_days —
     social chatter trails the hydrological signal.
     """
-    min_rank = _SEVERITY_RANK.get(min_severity.upper())
+    min_rank = _severity_rank(min_severity)
     if min_rank is None:
-        raise ValueError(f"min_severity must be one of {list(_SEVERITY_RANK)}")
+        raise ValueError(
+            "min_severity must be one of "
+            f"{list(_SEVERITY_RANK) + list(_SEVERITY_ALIASES)}"
+        )
     statuses = gf.search_latest_flood_status_by_area(api_key, region_code=region_code)
     rows = [gf.flood_status_to_row(s) for s in statuses]
     alerts = [
         r for r in rows
-        if _SEVERITY_RANK.get(r["severity"], 0) >= min_rank
+        if (_severity_rank(r["severity"] or "") or 0) >= min_rank
         and r["lat"] is not None and r["lon"] is not None
     ]
     print(f"[trigger] {len(rows)} gauges, {len(alerts)} at >= {min_severity}",
@@ -139,7 +156,7 @@ def trigger_events_from_gauges(
                 for r in rs]
         start = min(starts) - timedelta(days=pad_days_before)
         end = max(ends) + timedelta(days=pad_days_after)
-        top = max(rs, key=lambda r: _SEVERITY_RANK.get(r["severity"], 0))
+        top = max(rs, key=lambda r: _severity_rank(r["severity"] or "") or 0)
         events.append(
             Event(
                 event_id=f"gf_{district.lower().replace(' ', '').replace(chr(39), '')}_{now.date().isoformat()}",
@@ -248,7 +265,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     ap.add_argument("--skills", default="doc,youtube",
                     help="Comma-separated subset of: twitter, doc, youtube, fbgroups")
     ap.add_argument("--min-severity", default="WARNING",
-                    choices=["WARNING", "DANGER", "EXTREME_DANGER"])
+                    choices=["WARNING", "DANGER", "EXTREME_DANGER",
+                             "ABOVE_NORMAL", "SEVERE", "EXTREME"])
     ap.add_argument("--buffer-km", type=float, default=25.0)
     ap.add_argument("--twitter-limit", type=int, default=25,
                     help="Tweets per triggered event (pay-per-result).")

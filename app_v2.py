@@ -51,13 +51,13 @@ if str(SCRIPTS_DIR) not in sys.path:
 STATE_FILE = ROOT / ".batch_state_v2.json"
 LOG_DIR = ROOT / "batch_logs"
 CONFIG_DIR = ROOT / "config"
-SAR_PIPELINE_DIR = Path(
-    os.getenv("SAR_PIPELINE_DIR", r"C:\Users\sinan\FLOOD_BENGLADESH\scripts")
-)
+SAR_PIPELINE_DIR = Path(os.getenv("SAR_PIPELINE_DIR", str(ROOT / "scripts")))
 SAR_PYTHON = os.getenv("SAR_PYTHON", sys.executable)
 SAR_OUT_DIR = ROOT / "data" / "sar"
 
-DEFAULT_GPKG = r"C:\Users\sinan\Documents\Bangladesh_Floods.gpkg"
+DEFAULT_GPKG = os.getenv(
+    "DASHBOARD_GPKG", str(ROOT / "data" / "Bangladesh_Floods.gpkg")
+)
 YOUTUBE_TABLE = "floods_youtube"
 
 # Admin-boundary GeoJSONs, derived from data/bangladesh.geojson (544 upazila

@@ -43,7 +43,8 @@ CONFIG_DIR = Path(__file__).resolve().parent / "config"
 # the resulting flood extent on the kepler map. Override the location / Python
 # interpreter (the one with earthengine-api installed) via env vars.
 SAR_PIPELINE_DIR = Path(
-    os.getenv("SAR_PIPELINE_DIR", r"C:\Users\sinan\FLOOD_BENGLADESH\scripts")
+    os.getenv("SAR_PIPELINE_DIR",
+              str(Path(__file__).resolve().parent / "scripts"))
 )
 SAR_PYTHON = os.getenv("SAR_PYTHON", sys.executable)
 SAR_OUT_DIR = Path(__file__).resolve().parent / "data" / "sar"
@@ -102,7 +103,10 @@ def sanitize_dataframe_for_json(df: pd.DataFrame) -> pd.DataFrame:
 
     return out
 
-DEFAULT_GPKG = r"C:\Users\sinan\Documents\Bangladesh_Floods.gpkg"
+DEFAULT_GPKG = os.getenv(
+    "DASHBOARD_GPKG",
+    str(Path(__file__).resolve().parent / "data" / "Bangladesh_Floods.gpkg"),
+)
 EVENT_ID_CANDIDATES = ("fid",)  # only `fid` is per-row unique in this gpkg
 SKILL_TABLES = {
     "omflood": "floods_hydrology",

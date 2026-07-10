@@ -8,15 +8,19 @@ small Python API.
 
 - **GDELT 2.0 DOC API** — article search with publication time,
   source country, source language, and GKG theme filters.
-- **GDELT 2.0 GEO API** — geocoded mentions for the same query,
-  rendered as map points.
 - **DMRetriever re-ranking** — cosine similarity between the user
   query and each retrieved title, computed from DMRetriever
   mean-pooled embeddings.
 
-GDELT requires no API key. The `SearchRequest` / `run_search` seam is
-designed so X, YouTube, and academic sources can be plugged in behind
-the same interface without UI changes.
+GDELT requires no API key. (The GDELT 2.0 GEO API helper was removed —
+the endpoint now 404s; geocoded mentions come from GKG via BigQuery in
+`pipeline/sources/gdelt_bq.py` instead.)
+
+`run_search` covers the single-query GDELT DOC path. Multi-source
+fan-out (YouTube, Twitter/X, Facebook groups, OSM, hydrology/weather,
+GKG, CAMEO events) is orchestrated per flood event by
+`pipeline/batch.py`; live Flood Hub triggering lives in
+`pipeline/flood_trigger.py`.
 
 ## Install
 

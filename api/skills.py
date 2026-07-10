@@ -34,7 +34,7 @@ from pydantic import BaseModel
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_GPKG = os.getenv(
-    "DASHBOARD_GPKG", r"C:\Users\sinan\Documents\Bangladesh_Floods.gpkg"
+    "DASHBOARD_GPKG", str(ROOT / "data" / "Bangladesh_Floods.gpkg")
 )
 EVENTS_LAYER = os.getenv("DASHBOARD_EVENTS_LAYER", "bangladesh_groundsource")
 
